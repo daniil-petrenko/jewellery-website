@@ -1,0 +1,30 @@
+// Body
+body {
+   font-family: $fontMain, "sans-serif";
+}
+
+._ibg {
+   position: relative;
+}
+._ibg img {
+   width: 100%;
+   height: 100%;
+   position: absolute;
+   top: 0;
+   left: 0;
+   object-fit: cover;
+}
+
+// =============
+
+// Animations
+// Fade
+@keyframes fade {
+   0% {
+      opacity: 0;
+   }
+
+   100% {
+      opacity: 1;
+   }
+}

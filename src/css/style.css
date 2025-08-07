@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "./myfonts.css";
+
+@theme {
+   --font-main: "Mont", sans-serif;
+   --font-second: "Playfair Display", sans-serif;
+
+   --text-base: 0.875rem;
+
+   --mn-width: 20rem;
+   --mx-width: 71.25rem;
+
+   --color-main: #000000;
+   --color-gray: #868686;
+
+   --breakpoint-*: initial;
+   --breakpoint-xl: 90.5625rem;
+   --breakpoint-lg: 73.125rem;
+   --breakpoint-md: 61.99875rem;
+   --breakpoint-sm: 47.99875rem;
+   --breakpoint-sm2: 39.99875rem;
+   --breakpoint-xs: 29.99875rem;
+}
+
+@layer base {
+   * {
+      cursor: none;
+   }
+   html {
+      @apply font-main h-full text-base;
+   }
+   body {
+      @apply h-full;
+   }
+   .wrapper {
+      @apply flex min-h-full flex-col overflow-hidden;
+   }
+   .wrapper > main {
+      @apply flex-auto;
+   }
+   .cnt {
+      @apply mx-auto px-[15px];
+   }
+}
+
+@layer components {
+   .btn {
+      @apply max-xs:py-[18px] max-xs:w-[220px] relative inline-flex w-[280px] items-center justify-center gap-6 overflow-hidden bg-[#ff7d45] py-[42px] text-[20px] font-bold tracking-widest text-white transition-colors delay-100 hover:text-[#353535] max-sm:w-[250px] max-sm:py-[28px];
+   }
+   .title {
+      @apply font-second;
+   }
+}
+
+@layer utilities {
+   ._active {
+      @apply translate-x-0 translate-y-0 opacity-100;
+   }
+   .bg-hero-slider-slide-1 {
+      background-image: url("../img/hero/slide-1.png");
+      @media (max-width: 73.125rem) {
+         background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("../img/hero/slide-1.png");
+      }
+   }
+   .bg-hero-slider-slide-2 {
+      background-image: url("../img/hero/slide-2.png");
+      @media (max-width: 73.125rem) {
+         background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("../img/hero/slide-2.png");
+      }
+   }
+   .bg-finest {
+      background-image: url("../img/finest/image1.png"), linear-gradient(rgba(5, 5, 7, 1), rgba(5, 5, 7, 1));
+      @media (max-width: 73.125rem) {
+         background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("../img/finest/image1.png");
+      }
+   }
+   .bg-texture {
+      background-image: url("../img/texture/rings.png");
+      @media (max-width: 90.5625rem) {
+         background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("../img/texture/rings.png");
+      }
+   }
+}
+
+.swiper-pagination-bullets {
+   left: unset;
+   top: unset;
+   bottom: unset;
+   right: unset;
+}
+.swiper-horizontal > .swiper-pagination-bullets,
+.swiper-pagination-bullets.swiper-pagination-horizontal {
+   top: unset;
+}
+.hero-slider-pagination.swiper-pagination-bullets {
+   position: absolute;
+   left: 50%;
+   transform: translate(-50%, 0);
+   z-index: 20;
+   width: auto;
+}
+.hero-slider-pagination .swiper-pagination-bullet {
+   width: 150px;
+   height: 2px;
+   background-color: #4a4a4a;
+   border-radius: 0px;
+   @media (max-width: 47.99875rem) {
+      width: 50px;
+   }
+}
+.hero-slider-pagination .swiper-pagination-bullet-active {
+   background-color: #ff7d45;
+}
+
+.text-gradient {
+   background-clip: text;
+   -webkit-background-clip: text;
+   color: transparent;
+}
+
+@keyframes flipDown {
+   0% {
+      transform: rotateX(0deg);
+   }
+   50% {
+      transform: rotateX(90deg);
+   }
+   100% {
+      transform: rotateX(0deg);
+   }
+}
+
+.animate-flip-down {
+   animation: flipDown 4s infinite ease-in-out;
+}
+
+.face {
+   @apply absolute flex h-full w-full items-center justify-center border border-black text-xl font-bold;
+   backface-visibility: hidden;
+}
+
+#follower > div {
+   transition: scale 0.6s cubic-bezier(0.75, -1.27, 0.3, 2.33), background 0.2s cubic-bezier(0.75, -0.27, 0.3, 1.33), opacity 0.3s ease;
+}
+#cursor > div {
+   transition: scale 0.3s cubic-bezier(0.75,-1.27,0.3,2.33);
+}

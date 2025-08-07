@@ -1,0 +1,9 @@
+{
+   "tabWidth": 3,
+   "useTabs": false,
+   "plugins": ["prettier-plugin-tailwindcss"],
+   "bracketSameLine": false,
+   "singleAttributePerLine": false,
+   "printWidth": 180,
+   "semi": true
+}
